@@ -25,7 +25,36 @@ void main()
 	printf("Большее число = %d\n", max);
 	printf("Меньшее число = %d\n", min);
 }
+int IsLeapYear(int year)
+{
+	if (year % 400 == 0)
+		return 1;
+	if (year % 100 == 0)
+		return 0;
+	if (year % 4 == 0)
+		return 1;
+	return 0;
 
+}
+
+int main() {
+	SetConsoleCP(1251);
+	SetConsoleOutputCP(1251);
+	int a, b;
+	printf("Введите начало периода = \n");
+	scanf_s("%d", &a);
+	printf("Введите конец периода = \n");
+	scanf_s("%d", &b);
+
+
+	int num = a;
+	do {
+		if (IsLeapYear(num))
+			printf("%d\t", num);
+		num++;
+	} while (num <= b);
+	return 0;
+}
 void print1_10()
 {
 	int a = 1;
